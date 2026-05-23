@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* HSL Neon Colors Palette */
+  --bg-darker: 240 10% 3.5%;      /* #060713 */
+  --bg-dark: 240 10% 6%;         /* #0a0b1c */
+  --bg-card: 240 12% 8%;         /* #101124 */
+  --bg-card-hover: 240 12% 12%;   /* #191b33 */
+  
+  --neon-cyan: 180 100% 50%;      /* #00f0ff */
+  --neon-purple: 290 100% 43%;    /* #bc00dd */
+  --neon-pink: 330 100% 50%;      /* #ff007f */
+  --neon-yellow: 56 95% 51%;      /* #fcee0a */
+  --neon-green: 140 100% 50%;     /* #00ff66 */
+  
+  --text-primary: 0 0% 95%;
+  --text-secondary: 240 5% 70%;
+  --text-muted: 240 5% 45%;
+  
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-hud: 'Rajdhani', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --border-width: 1px;
+  --glow-cyan: 0 0 10px rgba(0, 240, 255, 0.4), 0 0 20px rgba(0, 240, 255, 0.2);
+  --glow-purple: 0 0 10px rgba(188, 0, 221, 0.4), 0 0 20px rgba(188, 0, 221, 0.2);
+  --glow-pink: 0 0 10px rgba(255, 0, 127, 0.4), 0 0 20px rgba(255, 0, 127, 0.2);
+  
+  --header-height: 70px;
+  --terminal-height: 350px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none !important; /* Forces the custom reactive crosshair cursor */
+}
+
+/* Fallback for Touch Devices */
+@media (hover: none) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+html, body {
+  background-color: hsl(var(--bg-darker));
+  color: hsl(var(--text-primary));
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--neon-cyan)) hsl(var(--bg-darker));
+}
+
+/* Cyber Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-darker));
+  border-left: 1px solid rgba(0, 240, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--neon-pink));
+}
+
+/* Background Cyber Grid Grid-Matrix */
+.cyber-bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+}
+
+.cyber-bg-radial {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 20%, hsl(var(--bg-darker) / 0.8) 80%);
+}
+
+/* Neon Vignettes */
+.neon-ambient-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(140px);
+  opacity: 0.15;
+}
+.glow-purple-pos {
+  top: -100px;
+  left: -100px;
+  background: hsl(var(--neon-purple));
+}
+.glow-cyan-pos {
+  bottom: -100px;
+  right: -100px;
+  background: hsl(var(--neon-cyan));
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--neon-pink));
+  color: white;
+  text-shadow: 0 0 5px white;
+}
+
+/* Custom Grid system and utility layouts */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.text-cyber-neon {
+  color: hsl(var(--neon-cyan));
+  text-shadow: var(--glow-cyan);
+}
+
+.text-cyber-glitch {
+  font-family: var(--font-display);
+  color: white;
+  text-shadow: 0 0 5px hsl(var(--neon-purple)), 0 0 10px hsl(var(--neon-pink));
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+  color: hsl(var(--neon-yellow));
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  outline: none;
+}
